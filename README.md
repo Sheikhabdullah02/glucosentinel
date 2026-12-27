@@ -1,4 +1,4 @@
-# Glucosentinel
+# Glucosentinel: diabetes prediction from messy patient data
 
 Which patients should be checked for diabetes? This project repairs a messy table of patient measurements, then compares a Random Forest with XGBoost on patients neither model has seen.
 

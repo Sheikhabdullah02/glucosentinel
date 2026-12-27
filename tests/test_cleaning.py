@@ -217,7 +217,8 @@ def test_clean_outcome_rejects_unknown_or_missing_labels(raw):
 # --------------------------------------------------------------------------
 @pytest.fixture(scope="module")
 def raw_df():
-    assert DATA_PATH.exists(), f"data file not found: {DATA_PATH} (set PATIENT_DATA)"
+    if not DATA_PATH.exists():
+        pytest.skip(f"needs the patient file, which is not shared: {DATA_PATH} (or set PATIENT_DATA)")
     # Header is on sheet row 2 (row 1 is blank). Defaults are switched off so
     # tokens such as "N/A", "None" and "null" reach the cleaner as text.
     return pd.read_excel(
