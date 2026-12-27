@@ -19,7 +19,7 @@ Both models beat the baseline. XGBoost scored a little higher, but **most of the
 | ROC AUC           | 0.828 [0.763, 0.889] | 0.848 [0.785, 0.909] |
 | Average precision | 0.696 [0.572, 0.817] | 0.773 [0.669, 0.864] |
 
-Values are on 154 held-out patients, with 95% bootstrap intervals. Both models still miss some people with diabetes, so neither is ready for real screening.
+Values are on 154 held-out patients, with 95% bootstrap intervals.
 
 ## How it works
 
@@ -28,7 +28,7 @@ Values are on 154 held-out patients, with 95% bootstrap intervals. Both models s
 3. **Tune:** random search with repeated 5-fold cross-validation. Both models weight the smaller diabetic group.
 4. **Test:** bootstrap intervals for each score and a permutation test for the difference.
 
-The cleaning rules were written as tests first. There are 114 of them.
+The cleaning rules were written as tests first. There are 114 of them, and 21 are skipped without the spreadsheet.
 
 ## What's here
 
@@ -56,6 +56,12 @@ pytest
 ```bash
 python src/main.py data/patients.xlsx results --n-iter 8 --n-boot 1000 --n-perm 2000
 ```
+
+## Limits
+
+- Both models still miss about one in four people with diabetes, so neither is ready for real screening.
+- 154 test patients is a small group, which is why the intervals are wide.
+- The original data covers only women of Pima heritage aged 21 or over. It may not hold for anyone else.
 
 ## AI assistance
 
